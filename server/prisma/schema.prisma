@@ -1,8 +1,19 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql"
-  url = env("DATABASE_URL") }
 
-enum Status { APPLIED INTERVIEW OFFER REJECTED }
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Status {
+  APPLIED
+  INTERVIEW
+  OFFER
+  REJECTED
+}
 
 model User {
   id           Int           @id @default(autoincrement())
@@ -23,6 +34,7 @@ model Application {
   userId    Int
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   notes     Note[]
+
   @@index([userId])
 }
 
@@ -32,5 +44,6 @@ model Note {
   createdAt     DateTime    @default(now())
   applicationId Int
   application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
   @@index([applicationId])
 }
