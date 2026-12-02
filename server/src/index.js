@@ -43,6 +43,13 @@ const cred = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters.').max(72),
 });
 app.get('/api/health', (_q, r) => r.json({ ok: true }));
+// Homepage route
+app.get('/', (_req, res) => {
+  res.json({
+    message: 'Job Tracker API is running successfully!',
+    status: 'OK'
+  });
+});
 
 app.post('/api/auth/register', wrap(async (req, res) => {
   const d = parse(cred.extend({ name: z.string().trim().min(1, 'Name is required.').max(60) }), req.body);
